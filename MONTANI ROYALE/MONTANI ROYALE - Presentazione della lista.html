@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONTANI ROYALE - Presentazione lista (sito web)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            color: #2c3e50;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* Header Hero */
+        header {
+            text-align: center;
+            padding: 100px 40px 80px;
+            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-title {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 5em;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #ecf0f1;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .motto {
+            font-size: 1.3em;
+            font-style: italic;
+            margin-top: 15px;
+            color: #bdc3c7;
+            position: relative;
+            z-index: 2;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: #ecf0f1;
+            padding: 60px 80px;
+        }
+
+        /* Team Section */
+        .team {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            font-weight: 700;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+
+        .members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .member {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: left;
+            border-left: 4px solid #ff9800;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .member:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .member.active {
+            grid-column: 1 / -1;
+            border-left-color: #3498db;
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .member.hidden {
+            display: none;
+        }
+
+        .member-name {
+            font-size: 1.15em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .member-class {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .member-description {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, margin-top 0.4s ease, opacity 0.4s ease;
+            opacity: 0;
+            font-size: 0.95em;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .member.active .member-description {
+            max-height: 500px;
+            margin-top: 15px;
+            opacity: 1;
+        }
+
+        /* Intro Text */
+        .intro-text {
+            margin-bottom: 60px;
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #34495e;
+        }
+
+        .intro-text p {
+            margin-bottom: 20px;
+        }
+
+        /* Proposals Section */
+        .proposals {
+            margin-bottom: 60px;
+        }
+
+        .proposals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .proposal-card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #ff9800;
+        }
+
+        .proposal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .proposal-number {
+            display: inline-block;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #ff9800;
+            margin-bottom: 10px;
+        }
+
+        .proposal-title {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .proposal-text {
+            font-size: 1em;
+            line-height: 1.8;
+            color: #555;
+            font-weight: 400;
+        }
+
+        .proposal-text ul {
+            margin-top: 12px;
+            padding-left: 20px;
+            list-style-type: none;
+        }
+
+        .proposal-text li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .proposal-text li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        /* Conclusion Text */
+        .conclusion-text {
+            margin-bottom: 60px;
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #34495e;
+        }
+
+        .conclusion-text h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .conclusion-text p {
+            margin-bottom: 15px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #fff;
+            padding: 50px 60px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .contact h2 {
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.2em;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-icon img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .contact-value {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .contact-value a {
+            color: #2c3e50;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-value a:hover {
+            color: #3498db;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #2c3e50;
+            color: #95a5a6;
+            font-size: 0.95em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3em;
+                letter-spacing: 4px;
+            }
+
+            .motto {
+                font-size: 1.1em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .proposals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-items {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            header {
+                padding: 60px 30px 50px;
+            }
+
+            .main-content {
+                padding: 40px 30px;
+            }
+
+            .contact {
+                padding: 35px 30px;
+            }
+
+            .proposal-card {
+                padding: 25px;
+            }
+        }
+
+        /* Animazioni ingresso */
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-title">
+                <h1>Montani Royale</h1>
+                <div class="motto">
+                    Noi non sprechiamo elisir… lo investiamo per migliorare la scuola
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <section class="team fade-in">
+                <h2 class="section-title">Chi siamo</h2>
+                <div class="members">
+                    <div class="member">
+                        <div class="member-name">Jacopo Urbani</div>
+                        <div class="member-class">5ª Informatica B</div>
+                        <div class="member-description">
+                            <img src="IMMAGINI/urbani.jpg" alt="Jacopo Urbani" style="max-width: 300px; border-radius: 8px; margin-bottom: 15px; float: right; margin-left: 20px;">
+                            Ciao, sono Jacopo Urbani, ho 18 anni e frequento la 5ª Informatica B. Pratico la Muay Thai, una disciplina che mi ha insegnato costanza, determinazione e autocontrollo. Affronto ogni sfida con impegno e mentalità positiva, sia nello sport che nello studio, portando la stessa dedizione in tutto ciò che faccio.
+                        </div>
+                    </div>
+                    <div class="member">
+                        <div class="member-name">Edoardo Ermini</div>
+                        <div class="member-class">4ª Informatica A</div>
+                        <div class="member-description">
+                            <img src="IMMAGINI/ermini.jpg" alt="Edoardo Ermini" style="max-width: 300px; border-radius: 8px; margin-bottom: 15px; float: right; margin-left: 20px;">
+                            Ciao, mi chiamo Edoardo Ermini e ho 17 anni. Sono una persona collaborativa, motivata e sempre pronta a imparare cose nuove. Credo nel valore del lavoro di squadra e mi impegno costantemente per contribuire al miglioramento della nostra comunità scolastica.
+                        </div>
+                    </div>
+                    <div class="member">
+                        <div class="member-name">Lucio Baglioni</div>
+                        <div class="member-class">4ª Informatica A</div>
+                        <div class="member-description">
+                            <img src="IMMAGINI/lucio.jpg" alt="Lucio Baglioni" style="max-width: 300px; border-radius: 8px; margin-bottom: 15px; float: right; margin-left: 20px;">
+                            Mi chiamo Lucio Baglioni e frequento il 4INA, dove studio informatica. Sono un appassionato di calcio e mi considero una persona dinamica, sportiva e sempre pronta a collaborare. Il mio obiettivo è migliorare la vita scolastica di tutti, portando energia e spirito di squadra.
+                        </div>
+                    </div>
+                    <div class="member">
+                        <div class="member-name">Federico Picchio</div>
+                        <div class="member-class">5ª Elettronica A</div>
+                        <div class="member-description">
+                            <img src="IMMAGINI/picchio.jpg" alt="Federico Picchio" style="max-width: 300px; border-radius: 8px; margin-bottom: 15px; float: right; margin-left: 20px;">
+                            Sono Federico Picchio, frequento il 5ELA di elettronica e vengo da Porto Sant'Elpidio. Pratico K1, uno sport che mi ha insegnato l'importanza della disciplina. Mi impegno con determinazione e costanza in ogni obiettivo che mi pongo, sia dentro che fuori dalla scuola.
+                        </div>
+                    </div>
+                    <div class="member">
+                        <div class="member-name">Francesco Capriotti</div>
+                        <div class="member-class">4ª Informatica A</div>
+                        <div class="member-description">
+                            <img src="IMMAGINI/capriotti.jpg" alt="Francesco Capriotti" style="max-width: 300px; border-radius: 8px; margin-bottom: 15px; float: right; margin-left: 20px;">
+                            Sono Francesco Capriotti, ho 17 anni e vengo da Ripatransone. Frequento il 4INA di informatica e nel tempo libero gioco a calcetto. Mi impegno con serietà e spirito di collaborazione in tutto ciò che faccio, cercando sempre di dare il massimo per raggiungere i miei obiettivi.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="intro-text fade-in">
+                <h2 class="section-title">Proposte e obiettivi MONTANI ROYALE</h2>
+                <p>
+                    Come rappresentanti d'istituto, il nostro obiettivo principale è rendere la scuola un ambiente più moderno, inclusivo e partecipativo, in cui ogni studente possa sentirsi parte attiva della vita scolastica.
+                </p>
+                <p>
+                    Crediamo che la scuola non debba essere solo un luogo di studio, ma anche di crescita, condivisione e appartenenza.
+                </p>
+            </section>
+
+            <section class="proposals fade-in">
+                <div class="proposals-grid">
+                    <div class="proposal-card">
+                        <div class="proposal-number">1.</div>
+                        <h3 class="proposal-title">Dalla parte degli studenti</h3>
+                        <p class="proposal-text">
+                            Il nostro ruolo è quello di essere la voce degli studenti, portando avanti le loro esigenze e proposte.
+                            Non siamo un'estensione del corpo docente, ma un ponte tra studenti, insegnanti e dirigenza, capace di promuovere un dialogo costruttivo e tutelare i diritti di tutti.
+                        </p>
+                    </div>
+
+                    <div class="proposal-card">
+                        <div class="proposal-number">2.</div>
+                        <h3 class="proposal-title">Maggiore libertà per gli studenti maggiorenni</h3>
+                        <p class="proposal-text">
+                            Riteniamo che gli studenti maggiorenni debbano avere una libertà più coerente con la loro età e responsabilità.
+                            Ci impegneremo a chiedere la possibilità di entrare e uscire liberamente dall'istituto senza autorizzazione dei genitori, superando una regola ormai datata e poco logica.
+                        </p>
+                    </div>
+
+                    <div class="proposal-card">
+                        <div class="proposal-number">3.</div>
+                        <h3 class="proposal-title">Feste d'Istituto</h3>
+                        <p class="proposal-text">
+                            Ci impegneremo per ottenere il ripristino e il riconoscimento ufficiale delle feste d'istituto, momenti fondamentali di aggregazione e divertimento.
+                            Dopo anni in cui questi eventi sono stati ostacolati, vogliamo garantire che le feste siano organizzate in sicurezza, ma anche con libertà, qualità e coinvolgimento.
+                        </p>
+                    </div>
+
+                    <div class="proposal-card">
+                        <div class="proposal-number">4.</div>
+                        <h3 class="proposal-title">Torneo di calcetto</h3>
+                        <p class="proposal-text">
+                            Vogliamo organizzare un torneo di calcetto scolastico ben strutturato, con la possibilità di una collaborazione con il Liceo Classico.
+                            Questo permetterà al torneo di acquisire maggiore popolarità, serietà e partecipazione di pubblico, rendendolo un vero e proprio evento di istituto.
+                        </p>
+                    </div>
+
+                    <div class="proposal-card">
+                        <div class="proposal-number">5.</div>
+                        <h3 class="proposal-title">Partecipazione attiva degli studenti</h3>
+                        <p class="proposal-text">
+                            Per ogni decisione riguardante eventi, feste o tornei, verranno condivisi moduli Google aperti a tutti gli studenti, in cui ognuno potrà proporre idee e votare le opzioni preferite.
+                            In questo modo, le scelte saranno davvero partecipate e rifletteranno i desideri della maggioranza.
+                        </p>
+                    </div>
+
+                    <div class="proposal-card">
+                        <div class="proposal-number">6.</div>
+                        <h3 class="proposal-title">Equa distribuzione dei fondi</h3>
+                        <p class="proposal-text">
+                            Chiediamo una gestione trasparente ed equilibrata dei fondi scolastici, affinché ogni indirizzo — Chimica, Meccanica, Informatica, Elettronica, Trasporti e Logistica — possa disporre di attrezzature adeguate e aggiornate.
+                            Nessun indirizzo deve essere trascurato: tutti meritano pari opportunità di miglioramento e investimenti concreti per la didattica.
+                        </p>
+                    </div>
+
+                    <div class="proposal-card">
+                        <div class="proposal-number">7.</div>
+                        <h3 class="proposal-title">Merchandising della scuola</h3>
+                        <p class="proposal-text">
+                            Proponiamo la realizzazione di un merch ufficiale dell'istituto, concentrandoci su articoli alla moda, di qualità e resistenti, che rispecchino l'identità della nostra scuola e siano apprezzati da tutti.
+                            Vogliamo creare qualcosa di veramente curato, che gli studenti indossino con piacere e orgoglio, non solo a scuola ma anche fuori.
+                        </p>
+                    </div>
+
+                    <div class="proposal-card">
+                        <div class="proposal-number">8.</div>
+                        <h3 class="proposal-title">Comunicazione e social media</h3>
+                        <p class="proposal-text">
+                            Proponiamo la riattivazione e modernizzazione dei canali social ufficiali della scuola.
+                            Essi potranno essere utilizzati per:
+                            <ul>
+                                <li>Informare su eventi, progetti e attività scolastiche;</li>
+                                <li>Promuovere contenuti creati dagli studenti;</li>
+                                <li>Favorire una comunicazione più diretta e trasparente tra rappresentanti e studenti.</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="conclusion-text fade-in">
+                <h3>Conclusione</h3>
+                <p>
+                    Il nostro impegno sarà costante, trasparente e collaborativo.
+                </p>
+                <p>
+                    Siamo qui per rappresentare davvero gli studenti, ascoltarli e costruire insieme una scuola più aperta e più viva.
+                </p>
+            </section>
+
+            <section class="contact fade-in">
+                <h2>Contattaci</h2>
+                <div class="contact-items">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="40px" height="40px">
+                                <path fill="#4caf50" d="M45,16.2l-5,2.75l-5,4.75L35,40h7c1.657,0,3-1.343,3-3V16.2z"/>
+                                <path fill="#1e88e5" d="M3,16.2l3.614,1.71L13,23.7V40H6c-1.657,0-3-1.343-3-3V16.2z"/>
+                                <polygon fill="#e53935" points="35,11.2 24,19.45 13,11.2 12,17 13,23.7 24,31.95 35,23.7 36,17"/>
+                                <path fill="#c62828" d="M3,12.298V16.2l10,7.5V11.2L9.876,8.859C9.132,8.301,8.228,8,7.298,8h0C4.924,8,3,9.924,3,12.298z"/>
+                                <path fill="#fbc02d" d="M45,12.298V16.2l-10,7.5V11.2l3.124-2.341C38.868,8.301,39.772,8,40.702,8h0 C43.076,8,45,9.924,45,12.298z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-value">
+                            <a href="mailto:montaniroyale@gmail.com">montaniroyale@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="40px" height="40px">
+                                <radialGradient id="yOrnnhliCrdS2gy~4tD8ma" cx="19.38" cy="42.035" r="44.899" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0" stop-color="#fd5"/>
+                                    <stop offset=".328" stop-color="#ff543f"/>
+                                    <stop offset=".348" stop-color="#fc5245"/>
+                                    <stop offset=".504" stop-color="#e64771"/>
+                                    <stop offset=".643" stop-color="#d53e91"/>
+                                    <stop offset=".761" stop-color="#cc39a4"/>
+                                    <stop offset=".841" stop-color="#c837ab"/>
+                                </radialGradient>
+                                <path fill="url(#yOrnnhliCrdS2gy~4tD8ma)" d="M34.017,41.99l-20,0.019c-4.4,0.004-8.003-3.592-8.008-7.992l-0.019-20   c-0.004-4.4,3.592-8.003,7.992-8.008l20-0.019c4.4-0.004,8.003,3.592,8.008,7.992l0.019,20 C42.014,38.383,38.417,41.986,34.017,41.99z"/>
+                                <radialGradient id="yOrnnhliCrdS2gy~4tD8mb" cx="11.786" cy="5.54" r="29.813" gradientTransform="matrix(1 0 0 .6663 0 1.849)" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0" stop-color="#4168c9"/>
+                                    <stop offset=".999" stop-color="#4168c9" stop-opacity="0"/>
+                                </radialGradient>
+                                <path fill="url(#yOrnnhliCrdS2gy~4tD8mb)" d="M34.017,41.99l-20,0.019c-4.4,0.004-8.003-3.592-8.008-7.992l-0.019-20   c-0.004-4.4,3.592-8.003,7.992-8.008l20-0.019c4.4-0.004,8.003,3.592,8.008,7.992l0.019,20 C42.014,38.383,38.417,41.986,34.017,41.99z"/>
+                                <path fill="#fff" d="M24,31c-3.859,0-7-3.14-7-7s3.141-7,7-7s7,3.14,7,7S27.859,31,24,31z M24,19c-2.757,0-5,2.243-5,5 s2.243,5,5,5s5-2.243,5-5S26.757,19,24,19z"/>
+                                <circle cx="31.5" cy="16.5" r="1.5" fill="#fff"/>
+                                <path fill="#fff" d="M30,37H18c-3.859,0-7-3.14-7-7V18c0-3.86,3.141-7,7-7h12c3.859,0,7,3.14,7,7v12 C37,33.86,33.859,37,30,37z M18,13c-2.757,0-5,2.243-5,5v12c0,2.757,2.243,5,5,5h12c2.757,0,5-2.243,5-5V18c0-2.757-2.243-5-5-5H18z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-value">
+                            <a href="https://instagram.com/montaniroyale" target="_blank">@montaniroyale</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>MONTANI ROYALE © 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Animazione scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out';
+                }
+            });
+        });
+
+        document.querySelectorAll('.proposal-card, .member').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Toggle member description on click
+        document.querySelectorAll('.member').forEach(member => {
+            member.addEventListener('click', function() {
+                const isActive = this.classList.contains('active');
+                
+                // Se clicco su un membro già attivo, chiudo tutto
+                if (isActive) {
+                    document.querySelectorAll('.member').forEach(m => {
+                        m.classList.remove('active');
+                        m.classList.remove('hidden');
+                    });
+                } else {
+                    // Altrimenti nascondo tutti gli altri e mostro solo quello cliccato
+                    document.querySelectorAll('.member').forEach(m => {
+                        if (m !== this) {
+                            m.classList.remove('active');
+                            m.classList.add('hidden');
+                        }
+                    });
+                    
+                    this.classList.add('active');
+                    this.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
